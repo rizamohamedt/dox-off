@@ -60,13 +60,16 @@ private struct MenuControls: View {
 
     var body: some View {
         Text(capture.isCapturing ? "Protecting \(capture.sourceName)" : "Protection is off")
-        Button("Choose window or display…") {
-            Task {
-                if capture.isCapturing { await capture.stop() }
-                capture.chooseWindow()
+        Button(capture.isChoosingWindow ? "Cancel picker" : "Choose window or display…") {
+            if capture.isChoosingWindow {
+                capture.cancelPicker()
+            } else {
+                Task {
+                    if capture.isCapturing { await capture.stop() }
+                    capture.chooseWindow()
+                }
             }
         }
-        .disabled(capture.isChoosingWindow)
         if capture.hasSource {
             Button(capture.isCapturing ? "Stop protection" : "Resume protection") {
                 Task {

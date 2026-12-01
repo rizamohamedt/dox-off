@@ -203,16 +203,19 @@ struct ContentView: View {
                             .font(.system(size: 13))
                             .foregroundStyle(Palette.muted)
                         Button {
-                            Task { if capture.isCapturing { await capture.stop() }; capture.chooseWindow() }
+                            if capture.isChoosingWindow {
+                                capture.cancelPicker()
+                            } else {
+                                Task { if capture.isCapturing { await capture.stop() }; capture.chooseWindow() }
+                            }
                         } label: {
-                            Label(capture.hasSource ? "Change source" : "Choose source", systemImage: "rectangle.on.rectangle")
+                            Label(capture.isChoosingWindow ? "Cancel picker" : (capture.hasSource ? "Change source" : "Choose source"), systemImage: capture.isChoosingWindow ? "xmark" : "rectangle.on.rectangle")
                                 .font(.system(size: 14, weight: .semibold))
                                 .frame(minHeight: 48)
                                 .padding(.horizontal, 16)
                                 .modifier(LiquidPanel(radius: 15))
                         }
                         .buttonStyle(.plain)
-                        .disabled(capture.isChoosingWindow)
                     }
                     Rectangle().fill(Palette.line).frame(height: 1)
                     VStack(alignment: .leading, spacing: 14) {
@@ -321,7 +324,10 @@ struct ContentView: View {
                                 .font(.system(size: 12)).foregroundStyle(Palette.muted)
                         }
                         Spacer()
-                        Button("Choose source") { capture.chooseWindow() }
+                        Button(capture.isChoosingWindow ? "Cancel picker" : "Choose source") {
+                            if capture.isChoosingWindow { capture.cancelPicker() }
+                            else { capture.chooseWindow() }
+                        }
                         .buttonStyle(.bordered)
                         .controlSize(.large)
                     }
@@ -410,7 +416,10 @@ struct ContentView: View {
                             if capture.hasSource {
                                 Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
                             } else {
-                                Button("Choose") { capture.chooseWindow() }
+                                Button(capture.isChoosingWindow ? "Cancel" : "Choose") {
+                                    if capture.isChoosingWindow { capture.cancelPicker() }
+                                    else { capture.chooseWindow() }
+                                }
                                     .buttonStyle(.borderedProminent)
                                     .tint(Palette.ink)
                             }

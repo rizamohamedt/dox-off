@@ -71,9 +71,17 @@ final class CaptureController: ObservableObject {
         picker.isActive = true
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: 250_000_000)
+            guard isChoosingWindow else { return }
             picker.present(using: .window)
         }
         status = "Choose a window or display in the macOS picker."
+    }
+
+    func cancelPicker() {
+        guard isChoosingWindow else { return }
+        SCContentSharingPicker.shared.isActive = false
+        isChoosingWindow = false
+        status = "Source selection cancelled."
     }
 
     func start() async {
