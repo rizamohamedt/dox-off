@@ -35,6 +35,7 @@ struct ScreenVeilApp: App {
 
 private struct SafeView: View {
     @EnvironmentObject private var capture: CaptureController
+    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         ZStack {
@@ -50,6 +51,9 @@ private struct SafeView: View {
                     .font(.system(size: 15, weight: .medium))
                     .foregroundStyle(.white.opacity(0.7))
             }
+        }
+        .onAppear {
+            if !capture.isCapturing { openWindow(id: "main") }
         }
     }
 }
