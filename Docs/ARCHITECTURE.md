@@ -32,6 +32,8 @@ Capture is configured for five frames per second. OCR runs on a dedicated user-i
 
 The main window contains controls and a fictional sample. The Safe View window contains the processed live frame. A meeting app must capture Safe View. Capturing the original source or the entire unprocessed desktop bypasses redaction.
 
+On macOS 15 and later, once the first redacted frame exists, the app uses SwiftUI's required window sharing offer to ask an available ScreenCaptureKit session to share Safe View. If no compatible session accepts the offer, Safe View opens normally and the person must stop the original share and choose Safe View in the meeting app. The app never equates an active local capture with a protected outgoing call; the meeting preview is the source of truth. A previous display share may remain active even if Safe View is offered.
+
 For display capture, put Safe View on another monitor; otherwise it can appear inside the display being captured. Dox Off does not replace another app's system sharing picker.
 
 Captured frames are not written to disk or sent to a server. Rule choices and custom phrases are stored in macOS user defaults. The sample screenshots are fictional and checked into the repository.

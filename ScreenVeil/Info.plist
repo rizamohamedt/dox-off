@@ -8,7 +8,7 @@
     <key>CFBundleDisplayName</key><string>Dox Off</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleVersion</key><string>1</string>
-    <key>CFBundleShortVersionString</key><string>0.1</string>
+    <key>CFBundleShortVersionString</key><string>0.1.1</string>
     <key>CFBundleIconFile</key><string>AppIcon</string>
     <key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
     <key>NSScreenCaptureUsageDescription</key><string>Dox Off captures only the window you choose and redacts sensitive text locally before showing a shareable preview.</string>

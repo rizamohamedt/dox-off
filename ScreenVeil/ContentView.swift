@@ -15,8 +15,9 @@ struct ContentView: View {
         }
         .background(Palette.canvas)
         .preferredColorScheme(.light)
-        .onChange(of: capture.isCapturing) { _, active in
-            if active { openWindow(id: "safeView") }
+        .onChange(of: capture.firstFrameReady) { _, ready in
+            guard ready, capture.claimShareOffer() else { return }
+            Task { await SafeShare.offer(using: openWindow, capture: capture) }
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             launchAtLogin.refresh()
@@ -30,9 +31,9 @@ struct ContentView: View {
                 Spacer()
                 navButton("Studio", icon: "rectangle.on.rectangle", selected: !showsSettings) { showsSettings = false }
                 navButton("Settings", icon: "slider.horizontal.3", selected: showsSettings) { showsSettings = true }
-                Circle().fill(capture.isCapturing ? Color.green : Palette.line).frame(width: 8, height: 8)
+                Circle().fill(capture.firstFrameReady ? Color.green : Palette.line).frame(width: 8, height: 8)
                     .padding(.leading, 14)
-                    .accessibilityLabel(capture.isCapturing ? "Protection live" : "Protection off")
+                    .accessibilityLabel(capture.firstFrameReady ? "Safe View ready; check meeting share" : "Safe View off")
             }
             .padding(.horizontal, 32)
             .padding(.vertical, 16)

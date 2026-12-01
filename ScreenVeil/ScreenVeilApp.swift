@@ -84,6 +84,10 @@ private struct MenuControls: View {
         }
         Button("Show Safe View") { openWindow(id: "safeView") }
             .disabled(!capture.isCapturing)
+        Button("Offer Safe View to call") {
+            Task { await SafeShare.offer(using: openWindow, capture: capture) }
+        }
+        .disabled(!capture.firstFrameReady)
         Divider()
         Button("Open Dox Off") { openWindow(id: "main") }
         .onChange(of: capture.isCapturing) { _, active in

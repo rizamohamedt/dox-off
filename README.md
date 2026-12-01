@@ -6,7 +6,7 @@
 
 **Share the window. Keep the secrets.**
 
-A private, live view of a Mac window or display with sensitive text covered before it reaches your call.
+A private, live view of a Mac window or display with sensitive text covered. Share that view in your call.
 
 Built with SwiftUI, ScreenCaptureKit, and Vision. Runs on your Mac.
 
@@ -22,7 +22,7 @@ I was on a Discord call with a prominent founder and a lot of other people. He s
 
 1. **Choose a window or an entire display** with macOS’s native sharing picker.
 2. **Launch Safe View.** Dox Off captures that window, reads visible text on your Mac, and covers matches with black bars.
-3. **Share the Dox Off Safe View window** in Discord, Zoom, or another meeting app. Check the preview before you go live.
+3. **Confirm the Safe View sharing offer** if macOS presents one for your call. Otherwise, stop your existing share and select the **Dox Off Safe View** window in your meeting app. Check the meeting preview before you go live.
 
 The menu bar keeps the controls close when a call starts. Settings also offers launch at login.
 
@@ -42,7 +42,7 @@ The sample updates immediately as you change the rules. Live capture uses the ru
 
 Dox Off processes frames locally. It does not upload or save captured frames. Your rules are stored in local macOS preferences.
 
-OCR and text patterns can miss unusual formats, images, text that flashes briefly, or content that is too small to read. **Always check Safe View before sharing.** Sharing the original window or your entire display bypasses Dox Off. The app cannot intercept or replace another app’s screen sharing selection.
+OCR and text patterns can miss unusual formats, images, text that flashes briefly, or content that is too small to read. **Always check the meeting app’s outgoing preview.** Sharing the original window or your entire display bypasses Dox Off. A Safe View offer does not guarantee that a previous, unprotected share has ended. Dox Off cannot intercept or replace another app’s screen sharing selection without that app's cooperation.
 
 The macOS system picker selects one source window or display. Dox Off waits for you to review the selection before capture begins. It does not repeatedly request app-wide Screen Recording access on launch. With display capture, keep Safe View on another monitor so it does not appear inside the captured display.
 

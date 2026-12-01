@@ -46,18 +46,35 @@ struct StudioView: View {
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    Text(capture.isDisplaySource
-                         ? "For an entire display, move Safe View to another monitor to prevent a mirror loop."
-                         : "In Discord, share the Dox Off Safe View window. Check it before going live.")
-                        .font(.system(size: 12))
-                        .foregroundStyle(Palette.muted)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Never share the original screen or source window. Only Safe View has black bars.")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(Palette.ink)
+                        if !capture.sharingMessage.isEmpty {
+                            Text(capture.sharingMessage)
+                                .font(.system(size: 12))
+                                .foregroundStyle(Palette.muted)
+                        }
+                        if capture.firstFrameReady {
+                            Button("Offer Safe View to call again") {
+                                Task { await SafeShare.offer(using: openWindow, capture: capture) }
+                            }
+                            .frame(minHeight: 44)
+                            .accessibilityLabel("Offer Safe View to current call again")
+                        }
+                        if capture.isDisplaySource {
+                            Text("For an entire display, move Safe View to another monitor to prevent a mirror loop.")
+                                .font(.system(size: 12))
+                                .foregroundStyle(Palette.muted)
+                        }
+                    }
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .frame(width: 315)
 
                 VStack(alignment: .leading, spacing: 12) {
                     HStack {
-                        Text(capture.frame == nil ? "Sample preview" : "Safe View is live")
+                        Text(capture.frame == nil ? "Sample preview" : "Safe View ready")
                             .font(.system(size: 15, weight: .semibold))
                         Spacer()
                         if capture.isCapturing {

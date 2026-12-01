@@ -6,6 +6,8 @@ import ScreenCaptureKit
 final class CaptureController: ObservableObject {
     @Published var frame: NSImage?
     @Published var isCapturing = false
+    @Published private(set) var firstFrameReady = false
+    @Published var sharingMessage = ""
     @Published var status = "Choose a window or display in the macOS picker to begin."
     @Published var hasError = false
     @Published var hasSource = false
@@ -22,6 +24,7 @@ final class CaptureController: ObservableObject {
     private var output: RedactingStreamOutput?
     private var selectedFilter: SCContentFilter?
     private var pickerObserver: SourcePickerObserver?
+    private var didOfferCurrentCapture = false
 
     init() {}
 
@@ -88,6 +91,9 @@ final class CaptureController: ObservableObject {
         guard let filter = selectedFilter else { return }
         await stop()
         frame = nil
+        firstFrameReady = false
+        didOfferCurrentCapture = false
+        sharingMessage = ""
         hasError = false
         status = "Starting capture…"
 
@@ -108,13 +114,16 @@ final class CaptureController: ObservableObject {
             Task { @MainActor [weak self] in
                 guard let self, self.isCapturing else { return }
                 self.frame = image
-                self.status = "Private preview is live. Share the Dox Off Safe View window."
+                self.firstFrameReady = true
+                self.status = "Protected frame ready. Offer Safe View to your call."
             }
         }, onStop: { [weak self] error in
             Task { @MainActor [weak self] in
                 guard let self, self.isCapturing else { return }
                 self.isCapturing = false
                 self.frame = nil
+                self.firstFrameReady = false
+                self.sharingMessage = ""
                 self.hasError = true
                 self.status = "Capture stopped: \(error.localizedDescription)"
             }
@@ -139,12 +148,21 @@ final class CaptureController: ObservableObject {
     func stop() async {
         isCapturing = false
         frame = nil
+        firstFrameReady = false
+        didOfferCurrentCapture = false
+        sharingMessage = ""
         if let stream {
             try? await stream.stopCapture()
         }
         stream = nil
         output = nil
         status = "Private preview is off."
+    }
+
+    func claimShareOffer() -> Bool {
+        guard firstFrameReady, !didOfferCurrentCapture else { return false }
+        didOfferCurrentCapture = true
+        return true
     }
 }
 
