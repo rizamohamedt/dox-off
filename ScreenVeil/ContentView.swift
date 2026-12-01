@@ -328,8 +328,11 @@ struct ContentView: View {
                             if capture.isChoosingWindow { capture.cancelPicker() }
                             else { capture.chooseWindow() }
                         }
-                        .buttonStyle(.bordered)
-                        .controlSize(.large)
+                        .buttonStyle(.plain)
+                        .font(.system(size: 13, weight: .semibold))
+                        .frame(minHeight: 44)
+                        .padding(.horizontal, 14)
+                        .modifier(LiquidPanel(radius: 14))
                     }
                     Divider()
                     Text("The native picker selects one window or display. Review it before launching Safe View.")
@@ -377,8 +380,11 @@ struct ContentView: View {
                     }
                     Spacer()
                     Button("Restart tour") { step = 0; onboardingComplete = false }
-                        .buttonStyle(.bordered)
-                        .controlSize(.large)
+                        .buttonStyle(.plain)
+                        .font(.system(size: 13, weight: .semibold))
+                        .frame(minHeight: 44)
+                        .padding(.horizontal, 14)
+                        .modifier(LiquidPanel(radius: 14))
                 }
             }
         }
@@ -420,8 +426,11 @@ struct ContentView: View {
                                     if capture.isChoosingWindow { capture.cancelPicker() }
                                     else { capture.chooseWindow() }
                                 }
-                                    .buttonStyle(.borderedProminent)
-                                    .tint(Palette.ink)
+                                .buttonStyle(.plain)
+                                .font(.system(size: 13, weight: .semibold))
+                                .frame(minHeight: 44)
+                                .padding(.horizontal, 14)
+                                .modifier(LiquidPanel(radius: 14))
                             }
                         }
                         .padding(17)
