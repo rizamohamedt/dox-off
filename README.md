@@ -10,7 +10,9 @@ A private, live view of a Mac window or display with sensitive text covered. Sha
 
 Built with SwiftUI, ScreenCaptureKit, and Vision. Runs on your Mac.
 
-[![Download Dox Off for macOS](https://img.shields.io/badge/Download%20for%20macOS-Dox%20Off-111827?style=for-the-badge&logo=apple)](https://github.com/rizamohamedt/dox-off/releases/latest/download/Dox-Off.dmg)
+<a href="https://github.com/rizamohamedt/dox-off/releases/latest/download/Dox-Off.dmg"><img src="Docs/download-macos.svg" alt="Download Dox Off for macOS — latest DMG" width="570" /></a>
+
+<sub>Free download · macOS 14 or newer · <a href="https://github.com/rizamohamedt/dox-off/releases/latest">Release notes</a></sub>
 
 </div>
 

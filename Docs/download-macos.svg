@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="176" viewBox="0 0 760 176" role="img" aria-labelledby="title desc">
+  <title id="title">Download Dox Off for macOS</title>
+  <desc id="desc">Large rounded light blue download button for the latest Mac disk image</desc>
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f6fbff"/>
+      <stop offset="0.48" stop-color="#dfefff"/>
+      <stop offset="1" stop-color="#c9e2fa"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-35%" width="120%" height="180%">
+      <feDropShadow dx="0" dy="11" stdDeviation="10" flood-color="#163b63" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect x="16" y="9" width="728" height="150" rx="42" fill="url(#body)" stroke="#89afd0" stroke-width="2" filter="url(#shadow)"/>
+  <path d="M58 15h644c20 0 36 16 36 36v24H22V51c0-20 16-36 36-36z" fill="url(#shine)" opacity="0.68"/>
+  <rect x="41" y="32" width="102" height="102" rx="29" fill="#ffffff" fill-opacity="0.62" stroke="#ffffff" stroke-width="2"/>
+  <path d="M92 53v45m0 0-17-17m17 17 17-17M67 110v6c0 4 3 7 7 7h36c4 0 7-3 7-7v-6" fill="none" stroke="#244d75" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="174" y="78" fill="#163b63" font-family="-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif" font-size="37" font-weight="700" letter-spacing="-1.2">Download for macOS</text>
+  <text x="176" y="113" fill="#456b8e" font-family="-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif" font-size="22" font-weight="500">Latest release · DMG · macOS 14+</text>
+  <path d="M690 70l18 18-18 18m18-18h-33" fill="none" stroke="#244d75" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
