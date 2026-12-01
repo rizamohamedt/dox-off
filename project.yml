@@ -1,0 +1,17 @@
+name: ScreenVeil
+options:
+  bundleIdPrefix: com.riza
+targets:
+  ScreenVeil:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources: [ScreenVeil]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.riza.DoxOff
+        PRODUCT_NAME: Dox Off
+        SWIFT_VERSION: 5.0
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: ScreenVeil/Info.plist
+        CODE_SIGNING_ALLOWED: NO
